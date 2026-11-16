@@ -10,6 +10,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import LiteYouTube from "@modules/common/components/lite-youtube"
 import HomeHero from "@modules/home/components/home-hero"
 import { todayIst } from "@lib/util/blog-publish"
+import { seasonalFromCalendar } from "@lib/data/festival-calendar"
 import { PRODUCT_BUNDLES } from "@lib/data/product-bundles"
 import Link from "next/link"
 
@@ -31,7 +32,7 @@ type HomeV3Props = {
 // Seasonal feature: the banner shown above "Most ordered" in the home hero, only inside its date window (IST).
 // Can also be switched on from Medusa admin without a deploy: give a product the metadata
 // `featured_until` = YYYY-MM-DD (and optionally `featured_label`, e.g. "Diwali").
-const SEASONAL_CALENDAR: { handle: string; label: string; from: string; until: string; note?: string }[] = [
+const SEASONAL_FIXED: { handle: string; label: string; title?: string; from: string; until: string; note?: string }[] = [
   {
     handle: "navratri-poojas-online",
     label: "Navratri",
@@ -94,10 +95,15 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
   const byHandle = new Map(products.map((p) => [p.handle, p]))
   const today = todayIst()
   // Seasonal: calendar entries in their window, plus products flagged in Medusa via metadata.
-  const seasonal: { product: HttpTypes.StoreProduct; label: string; note?: string; until: string }[] = []
-  for (const e of SEASONAL_CALENDAR) {
+  const seasonal: { product: HttpTypes.StoreProduct; label: string; title?: string; note?: string; until: string }[] = []
+  // Fixed entries first, then the festival calendar (src/lib/data/festival-calendar.ts). When two
+  // windows overlap, the one that ends soonest wins, so the nearest festival is the one shown.
+  const windows = [...SEASONAL_FIXED, ...seasonalFromCalendar()]
+    .filter((e) => e.from <= today && today <= e.until)
+    .sort((a, b) => a.until.localeCompare(b.until))
+  for (const e of windows) {
     const p = byHandle.get(e.handle)
-    if (p && e.from <= today && today <= e.until) seasonal.push({ product: p, label: e.label, note: e.note, until: e.until })
+    if (p) seasonal.push({ product: p, label: e.label, title: e.title, note: e.note, until: e.until })
   }
   for (const p of products) {
     const until = typeof p.metadata?.featured_until === "string" ? (p.metadata.featured_until as string) : ""
@@ -134,7 +140,7 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
                   </span>
                 </div>
                 <h3 className="ph-h2" style={{ margin: 0 }}>
-                  {seasonalFeature.product.title}
+                  {seasonalFeature.title || seasonalFeature.product.title}
                 </h3>
                 {(seasonalFeature.note || seasonalFeature.product.subtitle) && (
                   <p className="ph-body" style={{ margin: 0, color: "var(--ink-2)" }}>
