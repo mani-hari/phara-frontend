@@ -36,7 +36,7 @@ export default async function Home(props: {
 
   const products = productsResponse?.response?.products ?? []
   // Latest published blog posts (scheduled posts appear on their publish day).
-  const posts: HomeBlogPost[] = (await getPublishedBlogPosts(3).catch(() => [])).map((p) => ({
+  const posts: HomeBlogPost[] = (await getPublishedBlogPosts(6).catch(() => [])).map((p) => ({
     slug: p.slug,
     title: p.title,
     description: p.description,

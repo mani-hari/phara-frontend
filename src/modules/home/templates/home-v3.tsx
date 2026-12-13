@@ -129,6 +129,7 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
                     alt={seasonalFeature.product.title ?? ""}
                     fill
                     className="object-cover"
+                    style={{ objectPosition: "center top" }}
                     sizes="(max-width: 768px) 100vw, 560px"
                   />
                 )}
@@ -168,7 +169,7 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
           <div className="mb-8">
             <SectionHeader
               eyebrow="From our yagasala"
-              title="Video snippets of your Homams / Yagnas"
+              title="Authentic homams / Yagnas in our yagasala"
             />
           </div>
           <div
@@ -349,8 +350,13 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             <div className="mb-8">
               <SectionHeader title="From the blog" />
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
-              {posts.map((post) => (
+            <style>{`
+              .home-blog-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
+              @media (min-width: 640px) { .home-blog-grid { grid-template-columns: repeat(2, 1fr); } }
+              @media (min-width: 1024px) { .home-blog-grid { grid-template-columns: repeat(3, 1fr); } }
+            `}</style>
+            <div className="home-blog-grid">
+              {posts.slice(0, 6).map((post) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="ph-card ph-lift block" style={{ overflow: "hidden" }}>
                   {post.image && (
                     <div style={{ position: "relative", aspectRatio: "3 / 2", background: "var(--paper-2)" }}>

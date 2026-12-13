@@ -92,7 +92,15 @@ export default function HomeHero({
         </ul>
 
         {seasonal && <div style={{ marginTop: 28 }}>{seasonal}</div>}
-        <AartiStrip />
+        <div id="hx-ask" className="hx-ask">
+          <h2 className="hx-h2" style={{ marginTop: 0 }}>Not sure which pooja?</h2>
+          <p className="hx-sub" style={{ marginBottom: 16 }}>Tell us what&apos;s on your mind and we&apos;ll suggest the right prayer.</p>
+          <HeroChatInput countryCode={countryCode} />
+        </div>
+
+        <div style={{ marginTop: 40 }}>
+          <AartiStrip />
+        </div>
 
         {top.length > 0 && (
           <>
@@ -113,11 +121,6 @@ export default function HomeHero({
           </>
         )}
 
-        <div id="hx-ask" className="hx-ask">
-          <h2 className="hx-h2" style={{ marginTop: 0 }}>Not sure which pooja?</h2>
-          <p className="hx-sub" style={{ marginBottom: 16 }}>Tell us what&apos;s on your mind and we&apos;ll suggest the right prayer.</p>
-          <HeroChatInput countryCode={countryCode} />
-        </div>
       </div>
       {/* Sentinel: the Ask overlay watches this to know when the hero has scrolled out */}
       <div id="ask-hero-sentinel" style={{ height: 0 }} aria-hidden />
