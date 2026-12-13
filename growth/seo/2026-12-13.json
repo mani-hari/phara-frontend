@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-13",
+  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
+  "source_failures": [
+    "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
+    "Claude in Chrome extension: list_connected_browsers returned no browsers",
+    "No Search Console / GA4 API credentials in the repo"
+  ],
+  "consecutive_runs_without_google_data": 17,
+  "search": null,
+  "indexing": null,
+  "ga4": null,
+  "sitemap": {
+    "url": "https://www.pariharaonline.com/sitemap.xml",
+    "submitted": "2026-10-22",
+    "status": null,
+    "discovered": null,
+    "live_url_count": 505,
+    "live_url_count_prev": 454,
+    "breakdown": {
+      "blog_posts": 214,
+      "blog_author_pages": 4,
+      "blog_tag_pages": 226,
+      "products": 32,
+      "faq": 11,
+      "aarti": 4,
+      "pages": 2,
+      "other": 12
+    },
+    "missing_indexable_pages": [],
+    "note": "/friday-lamp still not in the sitemap (not on main)"
+  },
+  "live": {
+    "robots_txt": 200,
+    "robots_allows_ai_agents": true,
+    "robots_agents_listed": [
+      "*",
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Claude-Web",
+      "anthropic-ai",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot-Extended",
+      "Amazonbot",
+      "Bingbot",
+      "CCBot"
+    ],
+    "robots_disallow": [
+      "/api/",
+      "/account",
+      "/admin",
+      "/cart",
+      "/checkout",
+      "/*/account",
+      "/*/admin",
+      "/*/cart",
+      "/*/checkout"
+    ],
+    "indexnow_key_file": 200,
+    "sitemap_status": 200,
+    "ai_agents_home_200": {
+      "GPTBot": 200,
+      "ClaudeBot": 200,
+      "PerplexityBot": 200,
+      "ChatGPT-User": 200,
+      "OAI-SearchBot": 200
+    },
+    "samples_googlebot": "8 of 8 pass (/, /products/maha-ganapathy-homam, /products/astrology-health, /blog/nri-guide-to-booking-temple-pujas-online, /blog/what-prasad-delivery-means-for-online-puja-bookings, /aarti, /pages/poojas-for-pregnancy-and-safe-childbirth, /calendar): 200 no redirect, no robots meta, canonical clean, title, description, og:image present, 0.18-0.46 s",
+    "full_sitemap_sweep": {
+      "checked": 505,
+      "status_200": 505,
+      "user_agent": "Googlebot",
+      "slowest_s": 1.54,
+      "transient": null
+    }
+  },
+  "issues": [
+    "Google sign-in missing for 17 runs: no Search Console / GA4 numbers since 22 Oct (52 days)",
+    "Thin blog tag pages still growing: 226 tag pages in sitemap (203 on 29 Nov), 45% of the sitemap",
+    "Snapshot gap 29 Nov to 13 Dec: no runs recorded in two weeks"
+  ],
+  "improvements": [
+    "51 more URLs in the sitemap (505, up from 454 on 29 Nov): blog posts 186 -> 214, tag pages 203 -> 226; all 505 return 200 to Googlebot"
+  ],
+  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again",
+  "actions_today": [
+    "No site changes; partial run"
+  ],
+  "gap_note": "No snapshot between 29 Nov and 13 Dec: the scheduled run did not produce one in that window (about 6 runs missed)"
+}
