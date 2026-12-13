@@ -10,7 +10,7 @@ export type Festival = {
   products?: string[] // product handles to suggest
   /** Home-page seasonal card: shown from `from` until the festival's last day. Only for days
    *  where a product truly fits (see phara-backend-medusa/src/lib/newsletter/festival-plan-2026-27.ts). */
-  feature?: { handle: string; from: string; label?: string; title?: string; note: string }
+  feature?: { handle: string; from: string; until?: string; label?: string; title?: string; note: string }
 }
 
 const LISTED: Festival[] = [
@@ -63,7 +63,6 @@ const LISTED: Festival[] = [
     about: "The day the gates of Vaikuntham are said to open. Devotees fast and pray to Lord Vishnu.",
     bestFor: "Spiritual merit, protection",
     products: ["sudarsana-homam"],
-    feature: { handle: "sudarsana-homam", from: "2026-12-06", label: "Vaikunta Ekadashi", title: "Sudarshana Homam", note: "Vaikunta Ekadashi is Sunday 20 December. A homam to the discus of Lord Vishnu, in your family's name." },
   },
   {
     name: "Thai Pongal",
@@ -103,7 +102,8 @@ const MORE_2026_27: Festival[] = [
     about: "A beginning, and in our tradition every beginning opens with a prayer to Ganesha.",
     bestFor: "New beginnings",
     products: ["maha-ganapathy-homam", "brahmavidyaganapati", "temple-coconut-breaking-online"],
-    feature: { handle: "maha-ganapathy-homam", from: "2026-12-21", label: "New Year", note: "Begin the year the way our families always began things: with Ganesha first." },
+    // New Year special, owner 16 Dec 2026: on the home page from now until bookings close on 31 Dec.
+    feature: { handle: "ganesha-hanuman-shakti-kavach-the-shield-of-protection-and-victory", from: "2026-12-13", until: "2026-12-31", label: "New Year 2027 special", title: "Ganesha-Hanuman Shakti Kavach", note: "Begin 2027 with a clear path: a Ganapathy Homam, the temple coconut-breaking ritual and a pooja to Hanuman, in your family's name. New Year bookings close Thursday 31 December." },
   },
   {
     name: "Hanumath Jayanthi",
@@ -236,7 +236,7 @@ export function seasonalFromCalendar(): { handle: string; label: string; title?:
     label: f.feature!.label || f.name,
     title: f.feature!.title,
     from: f.feature!.from,
-    until: f.end || f.start,
+    until: f.feature!.until || f.end || f.start,
     note: f.feature!.note,
   }))
 }

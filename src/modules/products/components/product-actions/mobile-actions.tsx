@@ -142,6 +142,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                     current={options[option.id]}
                     updateOption={updateOptions}
                     title={option.title ?? ""}
+                    product={product}
                     disabled={optionsDisabled}
                   />
                 ))}

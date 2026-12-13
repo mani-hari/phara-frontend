@@ -8,6 +8,7 @@ import { parseDescription, toSections, type DescSection } from "@lib/util/descri
 import { INTL_PRASAD_SHIPPING_USD, showsIntlShipping } from "@lib/shipping-estimate"
 import type { LandingConfig } from "@lib/data/landing-products"
 import { Blocks, BookingCard, Review, Section } from "./product-spread"
+import { todayIst } from "@lib/util/blog-publish"
 
 // Special landing page for top-selling prasadam (Garbharakshambigai ghee/oil): one column, written for a
 // visitor arriving from Google who knows the temple. Order: title → hero → temple (short) → worldwide
@@ -60,6 +61,8 @@ export default function LandingSpread({
   config: LandingConfig
 }) {
   const langAttr = lang !== "en" ? lang : undefined
+  const today = todayIst()
+  const chips = (config.chips || []).flatMap((c) => (typeof c === "string" ? [c] : today <= c.until ? [c.text] : []))
   const sections = toSections(parseDescription(description))
   const significance =
     find(sections, /significance/i) || find(sections, /^about /i) || sections.find((s) => s.heading === null) || sections.find((s) => s.heading)
@@ -97,9 +100,9 @@ export default function LandingSpread({
           <h1 className="ph-h1" style={{ margin: 0 }} data-testid="product-title" lang={langAttr}>
             {title}
           </h1>
-          {config.chips?.length ? (
+          {chips.length ? (
             <div className="ph-landing-chips">
-              {config.chips.map((c) => (
+              {chips.map((c) => (
                 <span key={c}>{c}</span>
               ))}
             </div>
@@ -112,7 +115,7 @@ export default function LandingSpread({
 
         {sigLead && (
           <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <H2>The temple and its blessing</H2>
+            <H2>{config.storyHeading || "The temple and its blessing"}</H2>
             <p className="ph-body" style={{ margin: 0, lineHeight: 1.75, color: "var(--ink-2)" }} lang={langAttr}>
               {sigLead.kind === "para" ? sigLead.text : ""}
             </p>

@@ -65,7 +65,13 @@ export default function ProductActions({
     if (product.variants?.length === 1) {
       return optionsAsKeymap(product.variants[0].options) ?? {}
     }
-    return {}
+    // A shared link with ?v_id keeps its choice; otherwise single-option products start on the first
+    // package shown, so the price and the Book button are live straight away (owner, Dec 2026).
+    const fromUrl = product.variants?.find((v) => v.id === searchParams.get("v_id"))
+    if (fromUrl) return optionsAsKeymap(fromUrl.options) ?? {}
+    const only = product.options?.length === 1 ? product.options[0] : undefined
+    const first = only?.values?.[0]?.value
+    return only && first ? { [only.id]: first } : {}
   })
   const [quantity, setQuantity] = useState(1)
   const [isAdding, setIsAdding] = useState(false)
@@ -272,6 +278,7 @@ export default function ProductActions({
                       current={options[option.id]}
                       updateOption={setOptionValue}
                       title={option.title ?? ""}
+                      product={product}
                       data-testid="product-options"
                       disabled={!!disabled || isAdding}
                     />

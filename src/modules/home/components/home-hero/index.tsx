@@ -31,12 +31,16 @@ export default function HomeHero({
   products,
   countryCode,
   seasonal,
+  festivalTile,
 }: {
   products: HttpTypes.StoreProduct[]
   countryCode: string
   /** The seasonal feature banner (built in home-v3), shown above "Most ordered". */
   seasonal?: ReactNode
+  /** While a festival is featured, the Festivals tile points at it (so it shows in the first screen). */
+  festivalTile?: { label: string; sub: string; href: string; image: string }
 }) {
+  const tiles = festivalTile ? TILES.map((t) => (t.href === "/calendar" ? festivalTile : t)) : TILES
   const byHandle = new Map(products.map((p) => [p.handle, p]))
   const img = (h: string) => byHandle.get(h)?.thumbnail || byHandle.get(h)?.images?.[0]?.url || null
   const price = (p: HttpTypes.StoreProduct) => {
@@ -67,7 +71,7 @@ export default function HomeHero({
 
         <h2 className="hx-h2">What are you praying for?</h2>
         <ul className="hx-tiles">
-          {TILES.map((t) => (
+          {tiles.map((t) => (
             <li key={t.label}>
               <LocalizedClientLink href={t.href} className="hx-tile">
                 <div className="hx-tile-img">

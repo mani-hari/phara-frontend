@@ -115,3 +115,6 @@ Backlog (revisit next build):
 - More deities: Kashi evening aarti (Shiva), Hanuman Chalisa (Tue/Sat), Durga evening chanting (Navratri),
   Krishna, Tirupati evening (not Suprabhatam). Never imply official temple affiliation.
 - Monetise later: real coconut / pooja bookings from the completion card (no ₹5 micro-payments).
+
+## Queued for the next real site change (owner, 16 Dec 2026)
+- [ ] Soft 404: missing pages (/products/<unknown>, /blog/<unknown>) render a "404" page but answer HTTP 200. Return a real 404 status (Next.js `notFound()` in the product and blog routes, check the not-found boundary). Google treats these as soft 404s. Do it together with the next pushed change, not on its own.
