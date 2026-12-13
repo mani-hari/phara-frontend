@@ -37,7 +37,7 @@ export const homepageHero = {
   eyebrow: "Chaitra Navratri Special",
   title: "Book Sacred Pujas\nPerformed at\nRenowned Temples",
   description:
-    "Authentic Vedic rituals by experienced scholars.\nLive streaming • Prasad delivery • 10,000+ devotees served",
+    "Authentic Vedic rituals by experienced scholars.\nPrasad delivery • Homam videos • Devotees served since 2009",
   image: "/mock-assets/hero-temple.png",
 }
 
@@ -254,7 +254,7 @@ const productSpecificContent: Record<string, MockProductDetailContent> = {
       "Rahu-Ketu Dosha parihara at Sri Kalahasteeswara temple",
       "Personalized sankalpam with name, nakshatram & gothram",
       "Archana, abhishekam and ritual homa as applicable",
-      "Ritual completion photos & video sent via WhatsApp",
+      "Sacred prasadam sent to your home",
       "Sacred prasadam dispatched from the temple",
     ],
   },
@@ -279,9 +279,9 @@ const productSpecificContent: Record<string, MockProductDetailContent> = {
       "The Navagraha Shanti Puja is one of the most powerful Vedic rituals to appease all nine planetary deities — Surya, Chandra, Mangal, Budha, Guru, Shukra, Shani, Rahu, and Ketu.\n\nThis puja is especially recommended for those experiencing challenging planetary periods (dashas), career stagnation, health concerns, or relationship difficulties. The ritual involves specific mantras for each graha, offerings of particular flowers and grains, and a systematic invocation that brings planetary harmony to your life.\n\nOur experienced Vedic scholars perform this puja at renowned temples following strict traditional protocols. The entire ritual takes approximately 2-3 hours.",
     included: [
       "Full Navagraha Shanti Puja by experienced Vedic scholar",
-      "Live video streaming link (WhatsApp/Zoom)",
+      "Homam video snippets on WhatsApp",
       "Sacred prasad delivered to your doorstep",
-      "Puja completion photos & video recording",
+      "Performed in our yagasala with your sankalpam",
       "Personalized sankalpam with your name & nakshatram",
     ],
     gallery: [
@@ -309,7 +309,7 @@ const genericProductContent: MockProductDetailContent = {
     author: "Anand V., Bengaluru",
   },
   description:
-    "This puja is performed by experienced Vedic scholars following traditional temple procedure. It is intended for devotees seeking blessings, clarity, and spiritual support for an important phase of life.\n\nOnce booked, our team uses your sankalpam details to personalize the ritual. Depending on the seva, you may receive live streaming, ritual photos, video confirmation, and prasad delivery.",
+    "This puja is performed by experienced Vedic scholars following traditional temple procedure. It is intended for devotees seeking blessings, clarity, and spiritual support for an important phase of life.\n\nOnce booked, our team uses your sankalpam details to personalize the ritual. Homams come with video snippets, temple-premises rituals with photos and videos, and every seva with prasad delivery.",
   included: [
     "Puja performed by experienced Vedic scholar",
     "Personalized sankalpam with devotee details",

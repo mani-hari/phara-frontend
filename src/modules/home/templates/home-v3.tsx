@@ -62,15 +62,15 @@ const RECENT_VIDEOS: { title: string; youtubeId: string }[] = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "How does an online pooja work?",
-    a: "You book the pooja and share the sankalpam details (name, nakshatra, gothram). Our priests perform the ritual in your name at the temple or in our yagasala, and you receive the prasadam along with an HD video clip.",
+    a: "You book the pooja and share the sankalpam details (name, nakshatra, gothram). Our priests perform the ritual in your name at the temple or in our yagasala, and you receive the prasadam. For homams, we also share a video snippet.",
   },
   {
     q: "Will I receive prasadam?",
     a: "Yes — temple-blessed prasadam is couriered to you worldwide. If you prefer, you can choose to have it donated at the temple instead of shipped.",
   },
   {
-    q: "When and how do I get the video?",
-    a: "HD video clips of your homam or pooja are sent within 24–48 hours of the ritual — as proof, blessing and a keepsake.",
+    q: "Will I get a video of my pooja?",
+    a: "For homams in our yagasala, yes: video snippets come on WhatsApp within 24–48 hours. For rituals in the temple premises, such as coconut breaking or lamp lighting, we share photos and videos. Poojas inside a temple's main shrine are done where cameras are not allowed, so for those you receive the prasadam.",
   },
   {
     q: "What payment methods can I use?",

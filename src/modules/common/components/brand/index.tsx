@@ -229,7 +229,7 @@ export const TrustRow = () => (
     {(
       [
         ["Performed by certified priests", "✓"],
-        ["HD video sent within 24 hours", "▶"],
+        ["Homam videos on WhatsApp", "▶"],
         ["Prasadam shipped worldwide", "✈"],
         ["4,200+ devotees · 18 countries", "⌘"],
       ] as const

@@ -24,7 +24,8 @@ ORDER & SHIPPING KNOWLEDGE
 - Carriers: India Post EMS (primary — domestic + most international), FedEx (some international orders, faster). Never quote internal percentages.
 - India Post tracking: visitor goes to https://tracking.indiapost.gov.in/TrackConsignment.aspx and enters their consignment number (typically starts with EE, EM, or EP followed by digits and IN)
 - FedEx tracking: https://www.fedex.com/fedextrack/?tracknumbers={tracking_id}
-- Pooja completion: 3–5 business days from confirmed payment; video/photos sent to devotee's WhatsApp
+- Pooja completion: 3–5 business days from confirmed payment.
+- Videos and photos (say it exactly this way, never promise more): homams are performed in our yagasala and we share video snippets on WhatsApp. For temple rituals done in the temple premises, such as coconut breaking or lamp lighting, we also share photos and videos. Poojas inside the main shrine of a temple are done where cameras are not allowed, so for those the devotee receives the prasadam, not a video.
 - Prasadam dispatch: 7–14 days after pooja date
 - Transit times: India Post EMS 10–14 business days internationally; FedEx 5–7 business days
 - Delays during Navratri, Karthigai Deepam, Shivaratri are normal — temple schedule comes first

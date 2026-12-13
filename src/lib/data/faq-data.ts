@@ -54,7 +54,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
         question:
           "What is prasadam and will I receive it after the puja?",
         answer:
-          "Prasadam (also spelled prasad) refers to the sanctified offerings that have been blessed by the deity during the puja, typically including sacred ash (vibhuti), kumkum, flowers, fruits, and sweets. Receiving and consuming prasadam is believed to transfer divine blessings to the devotee. PariharaOnline ships consecrated prasadam worldwide after every puja, carefully packaged with reverence, along with photos or video recordings of the completed ceremony.",
+          "Prasadam (also spelled prasad) refers to the sanctified offerings that have been blessed by the deity during the puja, typically including sacred ash (vibhuti), kumkum, flowers, fruits, and sweets. Receiving and consuming prasadam is believed to transfer divine blessings to the devotee. PariharaOnline ships consecrated prasadam worldwide after every puja, carefully packaged with reverence. For homams performed in our yagasala, and for rituals in the temple premises such as coconut breaking, we also share videos or photos on WhatsApp; poojas inside a temple's main shrine are done where cameras are not allowed.",
       },
     ],
   },
@@ -207,7 +207,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "How does online puja booking work at PariharaOnline?",
         answer:
-          "Booking a puja on PariharaOnline is a simple three-step process: first, browse our catalog and select the puja or homam that suits your needs. Second, provide your details including name, nakshatram (birth star), gotram (lineage), and the specific sankalpa (intention) for the puja. Third, complete the payment and choose your preferred date. Our team coordinates with temple priests to perform the puja on the scheduled date, and you receive prasadam delivery along with photos or video recordings of the ceremony.",
+          "Booking a puja on PariharaOnline is a simple three-step process: first, browse our catalog and select the puja or homam that suits your needs. Second, provide your details including name, nakshatram (birth star), gotram (lineage), and the specific sankalpa (intention) for the puja. Third, complete the payment and choose your preferred date. Our team coordinates with temple priests to perform the puja on the scheduled date, and you receive prasadam delivery. Homams in our yagasala and rituals in the temple premises come with videos or photos on WhatsApp; poojas inside a temple's main shrine do not, because cameras are not allowed there.",
       },
       {
         question:
@@ -218,7 +218,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "Can I watch the puja being performed live?",
         answer:
-          "Yes, PariharaOnline offers live streaming for select puja services, allowing you to witness the ceremony in real time from anywhere in the world. For pujas where live streaming is available, you will receive a private video link before the scheduled ceremony time. Additionally, all pujas are documented through photographs and video recordings that are shared with you after completion, so you have a permanent record of the sacred ceremony performed on your behalf.",
+          "We do not stream poojas live. For homams performed in our yagasala, we share video snippets of your homam on WhatsApp after it is done. For rituals in the temple premises, such as coconut breaking or lamp lighting, we share photos and videos. Poojas inside a temple's main shrine are performed where cameras are not allowed, so for those you receive the prasadam instead.",
       },
       {
         question:
@@ -284,7 +284,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "How soon after the puja is the prasadam shipped?",
         answer:
-          "Prasadam is typically dispatched within 2 to 3 business days after the completion of your puja. This time is needed to carefully collect, bless, and package the sacred items from the temple. For pujas performed at remote temple locations, an additional day or two may be required for the prasadam to reach our dispatch center. You will receive a notification with shipping details once your prasadam package is on its way, along with photographs of the completed puja ceremony.",
+          "Prasadam is typically dispatched within 2 to 3 business days after the completion of your puja. This time is needed to carefully collect, bless, and package the sacred items from the temple. For pujas performed at remote temple locations, an additional day or two may be required for the prasadam to reach our dispatch center. You will receive a notification with shipping details once your prasadam package is on its way.",
       },
     ],
   },
@@ -318,7 +318,7 @@ export const FAQ_CATEGORIES: FAQCategory[] = [
       {
         question: "Will I receive a confirmation after placing an order?",
         answer:
-          "Yes, upon successfully placing an order on PariharaOnline, you will immediately receive a confirmation email and SMS with your order number, puja details, scheduled date, and payment receipt. A second notification is sent when the puja is performed, including photographs or video links of the ceremony. A third notification follows when your prasadam is dispatched with tracking information. You can also track your order status at any time through your PariharaOnline account dashboard.",
+          "Yes, upon successfully placing an order on PariharaOnline, you will immediately receive a confirmation email and SMS with your order number, puja details, scheduled date, and payment receipt. A second notification is sent when the puja is performed, with videos or photos for homams and temple-premises rituals (cameras are not allowed inside a temple's main shrine). A third notification follows when your prasadam is dispatched with tracking information. You can also track your order status at any time through your PariharaOnline account dashboard.",
       },
       {
         question: "Can I book multiple pujas in a single order?",

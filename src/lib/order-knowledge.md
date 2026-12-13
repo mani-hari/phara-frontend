@@ -28,7 +28,9 @@ Parihara ships prasadam (consecrated offerings) to devotees worldwide using two 
 
 ### Pooja Completion
 - Poojas are performed by qualified priests within **3–5 business days** of confirmed payment
-- A video of the pooja (or photographs) is sent to the devotee's WhatsApp number shortly after completion
+- Homams (performed in our yagasala): video snippets are sent to the devotee's WhatsApp after completion
+- Temple rituals in the temple premises (coconut breaking, lamp lighting): photos and videos are sent on WhatsApp
+- Poojas inside the main shrine of a temple: cameras are not allowed there, so no video or photos; the devotee receives the prasadam
 - The sankalpa is declared in the devotee's name, nakshatra, and gothram as provided at booking
 
 ### Prasadam Dispatch
@@ -59,7 +61,7 @@ Use this guide to shape responses based on the current order status:
 
 ### Status: `pooja_completed` or `fulfillment_processing` (prasadam not yet shipped)
 - Pooja has been performed; prasadam is being prepared for dispatch
-- Tell the devotee their pooja has been completed and the video/photos will arrive or have arrived on WhatsApp
+- Tell the devotee their pooja has been completed. For a homam or a temple-premises ritual, the video/photos will arrive or have arrived on WhatsApp; for a pooja inside the main shrine there is no video (cameras are not allowed), only the prasadam
 - Prasadam will be dispatched within 7–10 days from the pooja date
 - Offer to connect them with temple staff for specific updates: WhatsApp **+91-97432 44501**
 
@@ -105,7 +107,7 @@ For urgent queries, complex issues, or anything requiring human attention:
 **WhatsApp**: +91-97432 44501
 - Available Monday–Saturday, 9 AM–6 PM IST
 - Fastest response channel
-- Used for sharing pooja videos and prasadam dispatch notifications
+- Used for sharing homam videos, temple-ritual photos and prasadam dispatch notifications
 
 ---
 

@@ -336,7 +336,7 @@ export default function ProductTemplate({
               },
               {
                 q: "Will I receive proof that the puja was done?",
-                a: "Yes — we send ritual completion photos, and for homams a short video clip, via WhatsApp or email after the ceremony.",
+                a: "For homams in our yagasala, we send video snippets on WhatsApp. For rituals in the temple premises, such as coconut breaking or lamp lighting, we send photos and videos. Poojas inside a temple's main shrine are done where cameras are not allowed, so for those your proof is the prasadam we send from the temple.",
               },
               {
                 q: "How do I provide my devotee details (sankalpam)?",
