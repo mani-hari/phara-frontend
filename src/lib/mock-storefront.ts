@@ -272,7 +272,7 @@ const productSpecificContent: Record<string, MockProductDetailContent> = {
     ],
     intensity: "Medium",
     review: {
-      text: '"After the Navagraha puja, I got a promotion within two months. The pandit was very knowledgeable and the live streaming was crystal clear. Prasad arrived in 5 days."',
+      text: '"After the Navagraha puja, I got a promotion within two months. The pandit was very knowledgeable, and they shared video snippets for us to participate in the homam remotely. Prasad arrived in 5 days."',
       author: "Suresh K., Hyderabad",
     },
     description:

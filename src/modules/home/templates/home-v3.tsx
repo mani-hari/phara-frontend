@@ -266,21 +266,21 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             className="ph-card relative overflow-hidden"
             style={{
               padding: 40,
-              background: "linear-gradient(135deg, #1a1410 0%, #2c1f15 100%)",
-              color: "#faf6ee",
+              background: "var(--paper-2)",
+              color: "var(--ink)",
             }}
           >
             <KolamCorner
               color="#b88746"
               size={80}
-              style={{ position: "absolute", top: 18, right: 18, opacity: 0.4 }}
+              style={{ position: "absolute", top: 18, right: 18, opacity: 0.35 }}
             />
-            <span className="ph-eyebrow" style={{ color: "var(--gold)" }}>
+            <span className="ph-eyebrow ph-eyebrow-sindoor">
               Practical Astrology
             </span>
             <h2
               className="ph-h1"
-              style={{ color: "#faf6ee", marginTop: 14, maxWidth: 360 }}
+              style={{ color: "var(--ink)", marginTop: 14, maxWidth: 360 }}
             >
               Real readings.
               <br />
@@ -288,7 +288,7 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             </h2>
             <p
               className="ph-body"
-              style={{ color: "rgba(250,246,238,0.75)", maxWidth: 380, marginTop: 16 }}
+              style={{ color: "var(--ink-2)", maxWidth: 380, marginTop: 16 }}
             >
               Live consultation with Sanskrit-trained jyotishas. Birth-chart based, honest
               answers — and a remedy if needed. Not a script.
@@ -303,11 +303,14 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             </div>
           </div>
 
-          <div className="ph-card" style={{ padding: 36, background: "var(--paper-2)" }}>
-            <span className="ph-eyebrow ph-eyebrow-sindoor">Devotees say</span>
+          <div
+            className="ph-card"
+            style={{ padding: 36, background: "linear-gradient(135deg, #1a1410 0%, #2c1f15 100%)", color: "#faf6ee" }}
+          >
+            <span className="ph-eyebrow" style={{ color: "var(--gold)" }}>Devotees say</span>
             <p
               className="ph-h3"
-              style={{ color: "var(--ink)", lineHeight: 1.3, marginTop: 14 }}
+              style={{ color: "#faf6ee", lineHeight: 1.3, marginTop: 14 }}
             >
               &ldquo;After the Mrityunjaya Homam, my father came home from the hospital. We
               watched the video together — he cried. So did I.&rdquo;
@@ -331,10 +334,10 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
                 LR
               </span>
               <span>
-                <span className="ph-body block" style={{ fontWeight: 600 }}>
+                <span className="ph-body block" style={{ fontWeight: 600, color: "#faf6ee" }}>
                   Lakshmi R.
                 </span>
-                <span className="ph-label ph-num">Edison · New Jersey</span>
+                <span className="ph-label ph-num" style={{ color: "rgba(250,246,238,0.7)" }}>Edison · New Jersey</span>
               </span>
               <span style={{ flex: 1 }} />
               <Stars value={5} size={14} />

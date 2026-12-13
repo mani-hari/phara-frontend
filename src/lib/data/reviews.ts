@@ -288,7 +288,7 @@ export function getHomepageTestimonials(): Review[] {
 const productReviewTemplates = {
   nri: [
     (title: string, name: string, loc: string) => ({
-      text: `After the ${title}, I got a breakthrough within two months. The pandit was very knowledgeable and the live streaming was a great touch. Prasad arrived in ${loc.split(",")[0]} within 10 days.`,
+      text: `After the ${title}, I got a breakthrough within two months. The pandit was very knowledgeable, and they shared video snippets for us to participate in the homam remotely. Prasad arrived in ${loc.split(",")[0]} within 10 days.`,
       name,
       location: loc,
     }),
