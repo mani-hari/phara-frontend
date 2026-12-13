@@ -7,7 +7,7 @@ import type { LangCode } from "@lib/i18n/languages"
 import { parseDescription, toSections, type DescSection } from "@lib/util/description-blocks"
 import { INTL_PRASAD_SHIPPING_USD, showsIntlShipping } from "@lib/shipping-estimate"
 import type { LandingConfig } from "@lib/data/landing-products"
-import { Blocks, BookingCard, Review, Section } from "./product-spread"
+import { Blocks, BookingCard, Review, Section, VideoEmbed } from "./product-spread"
 import { todayIst } from "@lib/util/blog-publish"
 
 // Special landing page for top-selling prasadam (Garbharakshambigai ghee/oil): one column, written for a
@@ -49,6 +49,7 @@ export default function LandingSpread({
   review,
   currency,
   config,
+  video,
 }: {
   title: string
   lang?: LangCode
@@ -59,6 +60,7 @@ export default function LandingSpread({
   review?: { text: string; author: string }
   currency?: string
   config: LandingConfig
+  video?: { youtubeId: string; title: string } | null
 }) {
   const langAttr = lang !== "en" ? lang : undefined
   const today = todayIst()
@@ -67,11 +69,18 @@ export default function LandingSpread({
   const significance =
     find(sections, /significance/i) || find(sections, /^about /i) || sections.find((s) => s.heading === null) || sections.find((s) => s.heading)
   const howToUse = find(sections, /how to use/i)
+  const receiveSec = config.receiveFromDescription
+    ? find(sections, /what you (get|will get|receive)|what.?s included|what is included|you will receive/i)
+    : undefined
+  // Checklist lines from the description; lines about videos/photos are left to the full description.
+  const receive = config.receive.length
+    ? config.receive
+    : (receiveSec?.blocks || []).flatMap((b) => (b.kind === "bullet" && !/video|photo/i.test(b.text) ? [b.text] : []))
   const whoFor = find(sections, /who is it for/i)
   const history = find(sections, /historical/i)
   const howPerformed = find(sections, /how your pooja|how .*performed/i)
   const altNames = find(sections, /alternative names/i)
-  const shown = new Set([significance, howToUse, whoFor, history, howPerformed, altNames].filter(Boolean))
+  const shown = new Set([significance, howToUse, whoFor, history, howPerformed, altNames, receive.length ? receiveSec : undefined].filter(Boolean))
   const extra = sections.filter((s) => s.heading && !shown.has(s))
 
   // Significance: lead with the first paragraph only; shipping lines in it are covered by the delivery block.
@@ -87,6 +96,11 @@ export default function LandingSpread({
   void urls
 
   const intl = showsIntlShipping(currency)
+  const poojaDelivery = intl
+    ? `Prasadam delivery outside India: about $${INTL_PRASAD_SHIPPING_USD}, added at checkout (free if donated at the temple).`
+    : currency
+      ? "Free prasadam delivery within India."
+      : ""
   const deliveryLine = intl
     ? `Delivered worldwide with tracking: about $${INTL_PRASAD_SHIPPING_USD} to your country, added at checkout.`
     : "Free delivery anywhere in India, with tracking."
@@ -123,11 +137,11 @@ export default function LandingSpread({
         )}
 
 
-        {(pack || guide || config.receive.length > 0) && (
+        {(pack || guide || receive.length > 0) && (
           <section style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <H2>{config.receiveHeading || "What you receive"}</H2>
             <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
-              {config.receive.map((r) => (
+              {receive.map((r) => (
                 <li key={r} className="ph-body" style={{ display: "flex", gap: 10, color: "var(--ink-2)" }}>
                   <span style={{ color: "var(--sindoor)", fontWeight: 700 }}>✓</span>
                   {r}
@@ -139,6 +153,8 @@ export default function LandingSpread({
           </section>
         )}
 
+        {video && <VideoEmbed video={video} />}
+
         {(howToUse || whoFor) && (
           <section style={{ display: "flex", flexDirection: "column", gap: 18 }}>
             {whoFor && <Section section={{ heading: "Who it is for", blocks: whoFor.blocks }} lang={langAttr} />}
@@ -149,7 +165,14 @@ export default function LandingSpread({
         </div>
 
         <aside id="book" className="pland-card" style={{ scrollMarginTop: 80 }}>
-          <BookingCard heading={config.kind === "pooja" ? "Book this pooja" : "Order this prasadam"} note={config.kind === "pooja" ? "Names and star can be added in the cart or sent later on WhatsApp." : deliveryLine}>
+          <BookingCard
+            heading={config.kind === "pooja" ? "Book this pooja" : "Order this prasadam"}
+            note={
+              config.kind === "pooja"
+                ? [config.deliveryNote ? poojaDelivery : "", "Names and star can be added in the cart or sent later on WhatsApp."].filter(Boolean).join(" ")
+                : deliveryLine
+            }
+          >
             {config.quantityTip && (
               <p className="ph-body-sm" style={{ margin: "0 0 12px", color: "var(--ink-2)", background: "var(--paper-2)", borderRadius: 8, padding: "8px 10px" }}>
                 💡 {config.quantityTip}

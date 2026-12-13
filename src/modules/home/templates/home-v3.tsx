@@ -162,28 +162,9 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             </LocalizedClientLink>
           ) : null
 
-  return (
-    <div style={{ background: "var(--paper)" }}>
-      {/* HERO: first screen (intent tiles, seasonal banner, most ordered, Ask Parihara) */}
-      <HomeHero
-        products={products}
-        countryCode={countryCode}
-        seasonal={seasonalBanner}
-        festivalTile={
-          seasonalFeature
-            ? {
-                label: seasonalFeature.label.replace(/ special$/i, ""),
-                sub: seasonalFeature.title || seasonalFeature.product.title || "",
-                href: `/products/${seasonalFeature.product.handle}`,
-                image: seasonalFeature.product.handle || "",
-              }
-            : undefined
-        }
-      />
-
-      {/* RECENT HOMAM VIDEOS ------------------------------------------- */}
-      <section style={{ padding: "64px 24px", background: "var(--paper-3)" }}>
-        <div className="content-container" style={{ paddingInline: 0 }}>
+  // Homam videos: shown in the hero right after the seasonal banner (owner, 16 Dec 2026).
+  const videosBlock = (
+        <div className="hx-videos" style={{ marginTop: 32 }}>
           <div className="mb-8">
             <SectionHeader
               eyebrow="From our yagasala"
@@ -238,8 +219,31 @@ export default function HomeV3({ products, countryCode, posts = [] }: HomeV3Prop
             ))}
           </div>
         </div>
-      </section>
+  )
 
+  return (
+    <div style={{ background: "var(--paper)" }}>
+      {/* HERO: first screen (intent tiles, seasonal banner, most ordered, Ask Parihara) */}
+      <HomeHero
+        products={products}
+        countryCode={countryCode}
+        afterIntro={
+          <>
+            {seasonalBanner && <div style={{ marginTop: 24 }}>{seasonalBanner}</div>}
+            {videosBlock}
+          </>
+        }
+        festivalTile={
+          seasonalFeature
+            ? {
+                label: seasonalFeature.label.replace(/ special$/i, ""),
+                sub: seasonalFeature.title || seasonalFeature.product.title || "",
+                href: `/products/${seasonalFeature.product.handle}`,
+                image: seasonalFeature.product.handle || "",
+              }
+            : undefined
+        }
+      />
 
       {/* ASTROLOGY + TESTIMONIAL --------------------------------------- */}
       <section

@@ -31,12 +31,15 @@ export default function HomeHero({
   products,
   countryCode,
   seasonal,
+  afterIntro,
   festivalTile,
 }: {
   products: HttpTypes.StoreProduct[]
   countryCode: string
-  /** The seasonal feature banner (built in home-v3), shown above "Most ordered". */
+  /** The seasonal feature banner (built in home-v3). Kept for callers that still pass it on its own. */
   seasonal?: ReactNode
+  /** Shown right under the hero title, above the intent tiles: the seasonal banner and homam videos. */
+  afterIntro?: ReactNode
   /** While a festival is featured, the Festivals tile points at it (so it shows in the first screen). */
   festivalTile?: { label: string; sub: string; href: string; image: string }
 }) {
@@ -68,6 +71,8 @@ export default function HomeHero({
         </h1>
         <p className="hx-sub">Prasadam delivered to your door, anywhere in the world.</p>
         </div>
+
+        {afterIntro}
 
         <h2 className="hx-h2">What are you praying for?</h2>
         <ul className="hx-tiles">

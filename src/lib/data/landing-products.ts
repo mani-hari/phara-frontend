@@ -9,6 +9,10 @@ export type LandingConfig = {
   chips?: (string | { text: string; until: string })[] // small trust chips under the title; `until` (YYYY-MM-DD, IST) hides a dated chip afterwards
   storyHeading?: string // heading over the first paragraph (default "The temple and its blessing")
   quantityTip?: string
+  /** Pooja pages: also show the prasadam delivery line in the booking card (auto pages, Dec 2026). */
+  deliveryNote?: boolean
+  /** Fill "What is included" from the product description's "What you get / receive" list. */
+  receiveFromDescription?: boolean
 }
 
 const GARBHA_CHIPS = ["Serving devotees since 2009", "Ships worldwide", "Usage guide with every order"]
@@ -86,3 +90,49 @@ export const LANDING_PRODUCTS: Record<string, LandingConfig> = {
 }
 
 export const pickImage = (urls: string[], pattern: RegExp) => urls.find((u) => pattern.test(u)) || null
+
+// Products moved to the same layout on 16 Dec 2026 with a generic config (no hand-written copy):
+// poojas, homams and prasadam whose page is a single ritual or a simple set of packages.
+// Left out on purpose, pending the owner: astrology reports, Annadhanam, the Navratri bundle page,
+// the pregnancy pooja (no photos), and the ghee/oil/Kalahasti/Udi pages (hand-tuned above).
+export const AUTO_LANDING = new Set([
+  "maha-ganapathy-homam",
+  "navagraha-homam",
+  "sudarsana-homam",
+  "mrityunjaya-homam",
+  "dhanwantari-homam",
+  "ayushya-homam",
+  "hayagreeva-homam",
+  "saraswati-homam",
+  "swayamvara-parvathi-homam",
+  "mantra-chanting-of-700-verses-of-durga-saptashati",
+  "kanchi-kamakshi",
+  "palani",
+  "brahmavidyaganapati",
+  "tila-homam-at-rameswaram",
+  "temple-coconut-breaking-online",
+  "palani-panchamritham",
+  "saturn-transit-shani-peyarchi",
+  "maha-shivaratri",
+  "diwali-puja",
+  "guru-jupiter-transit",
+])
+
+export function landingFor(handle: string | null | undefined, title: string, isPrasad: boolean): LandingConfig | undefined {
+  if (!handle) return undefined
+  if (LANDING_PRODUCTS[handle]) return LANDING_PRODUCTS[handle]
+  if (!AUTO_LANDING.has(handle)) return undefined
+  const homam = /homam|homa\b/i.test(`${handle} ${title}`)
+  return isPrasad
+    ? { kind: "prasadam", place: "", chips: ["Serving devotees since 2009", "Ships worldwide"], receive: [], receiveFromDescription: true }
+    : {
+        kind: "pooja",
+        place: "",
+        chips: ["Serving devotees since 2009", "Book from anywhere", "Prasadam to your door"],
+        storyHeading: homam ? "What this homam is for" : "What this pooja is for",
+        receiveHeading: "What is included",
+        receive: [],
+        receiveFromDescription: true,
+        deliveryNote: true,
+      }
+}

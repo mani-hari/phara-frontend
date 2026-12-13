@@ -15,7 +15,7 @@ import type { LangCode } from "@lib/i18n/languages"
 import ProductActionsWrapper from "./product-actions-wrapper"
 import ProductSpread, { BundleProductSpread } from "./product-spread"
 import LandingSpread from "./landing-spread"
-import { LANDING_PRODUCTS } from "@lib/data/landing-products"
+import { landingFor } from "@lib/data/landing-products"
 import { PRODUCT_BUNDLES } from "@lib/data/product-bundles"
 import RelatedProducts from "../components/related-products"
 import TrackOnMount from "@/components/analytics/track-on-mount"
@@ -73,7 +73,7 @@ export default function ProductTemplate({
   // Prasadam is a physical item, not a ritual: different card wording and button.
   const isPrasad = /prasad/i.test(`${product.collection?.handle ?? ""} ${product.collection?.title ?? ""} ${product.title ?? ""}`)
   const currency = region.currency_code
-  const landing = product.handle ? LANDING_PRODUCTS[product.handle] : undefined
+  const landing = landingFor(product.handle, product.title ?? "", isPrasad)
 
   let viewPrice = 0
   try {
@@ -129,6 +129,7 @@ export default function ProductTemplate({
           review={content.review}
           currency={currency}
           config={landing}
+          video={product.handle ? PRODUCT_VIDEOS[product.handle] : null}
           actions={
             <Suspense fallback={<div style={{ height: 52, borderRadius: 10, background: "var(--sindoor)", opacity: 0.7 }} />}>
               <ProductActionsWrapper
