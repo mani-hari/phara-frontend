@@ -308,8 +308,14 @@ function AddressForm({
         <FieldWrap label="Email" required error={fieldErrors.email} field="email">
           <input className="ph-input co-input" style={{ width: "100%" }} type="email" inputMode="email" autoComplete="email" value={form.email} onChange={f("email")} required />
         </FieldWrap>
-        <FieldWrap label="Phone">
-          <input className="ph-input co-input" style={{ width: "100%" }} type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={f("phone")} />
+        <FieldWrap
+          label="Phone"
+          required
+          error={fieldErrors.phone}
+          field="phone"
+          hint="Critical for our courier partners to safely deliver to your address."
+        >
+          <input className="ph-input co-input" style={{ width: "100%" }} type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={f("phone")} required data-testid="phone-input" />
         </FieldWrap>
       </div>
 
@@ -364,10 +370,13 @@ function FieldWrap({
   children,
   style,
   field,
+  hint,
 }: {
   label: string
   required?: boolean
   error?: string
+  /** Small helper line under the input (hidden while an error shows). */
+  hint?: string
   children: React.ReactNode
   style?: React.CSSProperties
   /** fieldErrors key — lets validate() scroll to the first invalid field. */
@@ -380,6 +389,7 @@ function FieldWrap({
       </label>
       {children}
       {error && <p style={{ fontSize: 11, color: "var(--sindoor)", marginTop: 3, marginBottom: 0 }}>{error}</p>}
+      {hint && !error && <p style={{ fontSize: 11, color: "var(--ink-3)", marginTop: 3, marginBottom: 0, lineHeight: 1.4 }}>{hint}</p>}
     </div>
   )
 }
@@ -873,6 +883,13 @@ export default function OnePageCheckout({
     if (!form.email.trim()) errs.email = "Required"
     else if (!emailOk) errs.email = "Enter a valid email"
     if (!form.address1.trim()) errs.address1 = "Required"
+    // Phone is mandatory whenever something ships: couriers (especially
+    // international ones) need it to deliver. Digital-only carts don't show it.
+    if (!isDigitalOnly) {
+      const phoneDigits = form.phone.replace(/\D/g, "")
+      if (!phoneDigits) errs.phone = "Phone number is required for delivery"
+      else if (phoneDigits.length < 7 || phoneDigits.length > 15) errs.phone = "Enter a valid phone number"
+    }
     if (isDigitalOnly) {
       // Delivery form isn't rendered for digital-only carts (legacy check kept).
       if (!form.city.trim()) errs.city = "Required"
