@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-19",
+  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
+  "source_failures": [
+    "Built-in browser pane: Search Console redirected to accounts.google.com sign-in (not signed in to Google)",
+    "Claude in Chrome extension: list_connected_browsers returned no browsers",
+    "No Search Console / GA4 API credentials in the repo"
+  ],
+  "consecutive_runs_without_google_data": 20,
+  "search": null,
+  "indexing": null,
+  "ga4": null,
+  "sitemap": {
+    "url": "https://www.pariharaonline.com/sitemap.xml",
+    "submitted": "2026-10-22",
+    "status": null,
+    "discovered": null,
+    "live_url_count": 528,
+    "live_url_count_prev": 517,
+    "breakdown": {
+      "blog_posts": 226,
+      "blog_author_pages": 4,
+      "blog_tag_pages": 237,
+      "products": 32,
+      "faq": 11,
+      "aarti": 4,
+      "pages": 2,
+      "other": 12
+    },
+    "missing_indexable_pages": [
+      "/friday-lamp"
+    ],
+    "note": "/friday-lamp is now live (307 to /us/friday-lamp, then 200), no robots meta, canonical https://www.pariharaonline.com/friday-lamp, but not listed in src/app/sitemap.ts. /order-update is not live (404, only local/untracked)."
+  },
+  "live": {
+    "robots_txt": 200,
+    "robots_allows_ai_agents": true,
+    "robots_agents_listed": [
+      "*",
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Claude-Web",
+      "anthropic-ai",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot-Extended",
+      "Amazonbot",
+      "Bingbot",
+      "CCBot"
+    ],
+    "robots_disallow": [
+      "/api/",
+      "/account",
+      "/admin",
+      "/cart",
+      "/checkout",
+      "/*/account",
+      "/*/admin",
+      "/*/cart",
+      "/*/checkout"
+    ],
+    "indexnow_key_file": 200,
+    "sitemap_status": 200,
+    "ai_agents_home_200": {
+      "GPTBot": 200,
+      "ClaudeBot": 200,
+      "PerplexityBot": 200,
+      "ChatGPT-User": 200,
+      "OAI-SearchBot": 200
+    },
+    "samples_googlebot": "8 of 8 pass (/, /products/maha-ganapathy-homam, /products/palani-panchamritham, /blog/sade-sati-remedies, /blog/fasting-and-focus, /aarti, /pages/rahu-ketu-pooja-kala-sarpa-dosha-remedy, /calendar): 200 no redirect, no robots meta, canonical clean, title, description, og:image present, 0.20-0.34 s",
+    "full_sitemap_sweep": {
+      "checked": 528,
+      "status_200": 528,
+      "user_agent": "Googlebot",
+      "slowest_s": 1.94,
+      "transient": null
+    }
+  },
+  "issues": [
+    "Google sign-in missing for 20 runs: no Search Console / GA4 numbers since 22 Oct (58 days)",
+    "/friday-lamp is live and indexable but not in the sitemap",
+    "Thin blog tag pages still growing: 237 tag pages in sitemap (230 on 17 Dec), 45% of the sitemap"
+  ],
+  "improvements": [
+    "11 more URLs in the sitemap (528, up from 517 on 17 Dec): blog posts 222 -> 226, tag pages 230 -> 237; all 528 return 200 to Googlebot"
+  ],
+  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again. Smaller: add /friday-lamp to src/app/sitemap.ts static pages.",
+  "actions_today": [
+    "No site changes; partial run"
+  ]
+}
