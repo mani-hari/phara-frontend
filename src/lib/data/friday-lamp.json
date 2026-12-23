@@ -17,7 +17,7 @@
   },
   {
     "n": 2,
-    "date": "2026-11-27",
+    "date": "2027-01-29",
     "title": "Your phone already has a ritual. Do you?",
     "subject": "Your phone already has a ritual. Do you?",
     "preheader": "We are all ritualistic now. The useful question is who wrote the rituals we keep.",
@@ -25,39 +25,27 @@
     "practice": "Pick one moment that already happens every day: the first coffee, starting the car, shutting the laptop. Attach ten quiet seconds to it. One breath, one word of thanks, or nothing at all. Same moment, every day, for a week.",
     "calendar": null,
     "read": null,
-    "product": null
+    "product": {
+      "handle": "maha-ganapathy-homam",
+      "title": "Maha Ganapathi Homam",
+      "blurb": "The ritual our families used for every new start: a homam to Ganesha, offered by our priests with the sankalpam in your family's name."
+    }
   },
   {
     "n": 3,
-    "date": "2026-12-04",
+    "date": "2027-01-08",
     "title": "The one sentence said before every pooja.",
     "subject": "The one sentence said before every pooja",
     "preheader": "It names the day, the place, who you are and what you are asking for. It is the opposite of a vague wish.",
     "letter": "Before any pooja begins, the priest says a sentence most of us never notice. It names the day and the place, who you are, whose family you come from, and what you are asking for.\n\nIt is called the sankalpam. Think of it as the opposite of a vague wish.\n\nWe are good at vague wishes. I want things to get better. I hope this year is different. A sankalpam does not allow that. It makes you say it plainly: this person, on this day, for this purpose.\n\nSomething shifts when you state what you want out loud, in one sentence, with your name attached. You find out quickly whether you mean it. Often the sentence is harder to say than you expected, and **that difficulty is the useful part**.\n\nIt is also why a pooja offered in your name, in a temple thousands of miles away, is still yours. The priest carries your sentence. It has to be yours first.",
     "practice": "Write one sentence this week: what you want, and for whom. No \"maybe\", no \"hopefully\". Keep it where you will see it in the morning, and read it once before the day starts.",
     "calendar": null,
-    "read": {
-      "slug": "what-is-sankalpam",
-      "title": "What is sankalpam?",
-      "blurb": "Name, gotra and birth star explained, and what to do if you do not know yours."
-    },
-    "product": null
-  },
-  {
-    "n": 4,
-    "date": "2026-12-11",
-    "title": "The month that asks you to wake up early.",
-    "subject": "The month that asks you to wake up early",
-    "preheader": "Margazhi begins next week. Thirty quiet mornings, and nobody posts their progress.",
-    "letter": "Margazhi begins next week. For about thirty days, Tamil homes move an hour earlier. Kolams are drawn before sunrise. Temples open in the dark. The songs of Andal, written some twelve centuries ago, are sung at dawn, one verse a day.\n\nNo big festival sits in the first weeks of the month, and that is the point. Margazhi is not about one grand day. It is about what happens when you give the first hour of the morning to something other than urgency, and do it thirty times.\n\nToday we would call that a thirty-day challenge. The difference is that nobody posts their progress. **The reward is the hour itself**: the quiet before traffic, and a mind that has not yet been handed its list.\n\nYou do not need to wake at four. Twenty minutes earlier than usual is enough, if you keep those twenty minutes empty.",
-    "practice": "Starting next week, wake twenty minutes earlier for seven days. No phone in that time. Sit by a window, walk, or light a lamp. Protect it the way you would protect a meeting.",
-    "calendar": null,
-    "read": {
-      "slug": "margazhi-month-meaning",
-      "title": "Margazhi: dawn, kolam and song",
-      "blurb": "Why this month belongs to early mornings, and how families keep it."
-    },
-    "product": null
+    "read": null,
+    "product": {
+      "handle": "ask-our-astrologer",
+      "title": "Ask Our Astrologer",
+      "blurb": "Not sure what to ask for this year, or don't know your birth star? Ask our astrologer one question. You get practical guidance from your own chart, in writing, within two days."
+    }
   },
   {
     "n": 5,
@@ -81,14 +69,62 @@
     "title": "Close the year before you open the next.",
     "subject": "Close the year before you open the next",
     "preheader": "Before the resolutions: three questions worth one honest hour.",
-    "letter": "Next week most of us will write resolutions. By February most of them will be gone.\n\nOur tradition is careful about beginnings. Something is finished before anything new starts. The old account book is closed before the new one is opened. The house is cleaned before the festival. Even a pooja begins by clearing the path, with a prayer to Ganesha, before it asks for anything.\n\nThere is good sense in this. A new plan piled on top of an unfinished year carries the old year's weight. So before you decide what to start in January, give an hour to what needs to end.\n\nThree questions are enough. What am I still carrying that is already over? Whom do I need to thank? Whom do I need to forgive, myself included?\n\nAnswer those honestly and **the resolutions tend to write themselves**. There are usually fewer of them.",
-    "practice": "Take one hour before 31 December. Write the three answers by hand. Make one phone call from the \"thank\" list. Then choose one thing to begin.",
+    "letter": "Next week most of us will write resolutions. By February most of them will be gone.\n\nOur tradition is careful about beginnings. Something is finished before anything new starts. The old account book is closed before the new one is opened. The house is cleaned before the festival. Even a pooja begins by clearing the path, with a prayer to Ganesha, before it asks for anything.\n\nThere is good sense in this. A new plan piled on top of an unfinished year carries the old year's weight. So before you decide what to start in January, give an hour to what needs to end.\n\nThree questions are enough. What am I still carrying that is already over? Whom do I need to thank? Whom do I need to forgive, myself included?\n\nAnswer those honestly and **the resolutions tend to write themselves**. There are usually fewer of them.\n\nThen begin the new one the way our families always have: with a prayer before the first step. Our New Year poojas are open until Thursday 31 December, offered with the sankalpam in your family's name.",
+    "practice": "Take one hour before 31 December. Write the three answers by hand. Make one phone call from the \"thank\" list. Then choose one thing to begin, and begin it with a prayer.",
+    "calendar": null,
+    "read": null,
+    "product": {
+      "handle": "ganesha-hanuman-shakti-kavach-the-shield-of-protection-and-victory",
+      "title": "Ganesha-Hanuman Shakti Kavach",
+      "blurb": "Our New Year special. A Ganapathy Homam and the temple coconut-breaking ritual, offered together: Ganesha clears the way, Hanuman gives the strength to keep going. Open until Thursday 31 December."
+    }
+  },
+  {
+    "n": 7,
+    "date": "2027-01-01",
+    "title": "The first morning of the year.",
+    "subject": "The first morning of the year",
+    "preheader": "Before the resolutions and the messages: what our grandparents did with the first hour of a new year.",
+    "letter": "Happy New Year.\n\nIn many of our homes, the first morning of anything new is treated with care. The house is clean before the day begins. The first thing the eyes see is meant to be something good: a lamp, a picture of the family deity, a plate of fruit. The first words spoken are kind ones.\n\nIt can sound like superstition. It is closer to good sense. The first hour sets the tone for the day, and the first day sets a tone for the year. We know this about mornings. We forget it about years.\n\nMost of us will spend this morning on our phones: messages, wishes, forwards. **Before you open them, give the year one quiet minute of its own.**",
+    "practice": "Tomorrow morning, before you read a single message, light a lamp or stand at a window for one minute. Think of one person you want to treat better this year. Then begin.",
     "calendar": null,
     "read": null,
     "product": {
       "handle": "maha-ganapathy-homam",
       "title": "Maha Ganapathi Homam",
-      "blurb": "The traditional way to begin: a homam to Ganesha, who is honoured first at every new start. Performed by our priests with the sankalpam in your family's name."
+      "blurb": "Begin the year the way our families began everything: with Ganesha first. A homam offered by our priests with the sankalpam in your family's name."
+    }
+  },
+  {
+    "n": 8,
+    "date": "2027-01-15",
+    "title": "The festival that says thank you.",
+    "subject": "Pongal: the festival that says thank you",
+    "preheader": "Thai Pongal is today. The oldest gratitude practice we have, and how to keep it anywhere in the world.",
+    "letter": "Today is Thai Pongal. In Tamil homes, a new pot of rice and milk is set on the fire at sunrise, and everyone waits for the moment it boils over. When it does, the whole family calls out: Pongalo Pongal.\n\nIt is a harvest festival, and at heart a thank-you. To the Sun, to the land, to the cattle who did the work, to the people who grew the food.\n\nGratitude has become fashionable lately, with journals and apps. Pongal is older and simpler. You do not write it down. **You cook it, you share it, and you thank the ones who made it possible, out loud, on one morning of the year.**\n\nIf you are far from home today, a pot of rice on a stove in an apartment still counts.",
+    "practice": "This week, thank three people whose work you depend on and rarely notice: the person who delivers, cleans, cooks or drives. Say it to their face.",
+    "calendar": "**Thaipusam is next Friday, 22 January.** [What the kavadi means](https://www.pariharaonline.com/blog/thaipusam-kavadi-meaning)",
+    "read": null,
+    "product": {
+      "handle": "annadhanam-donate-food-to-homeless-children",
+      "title": "Annadhanam: a meal for children",
+      "blurb": "The traditional Pongal way to give thanks: a meal for children in need, offered in your family's name."
+    }
+  },
+  {
+    "n": 9,
+    "date": "2027-01-22",
+    "title": "The spear of clear sight.",
+    "subject": "Thaipusam today: the spear of clear sight",
+    "preheader": "Why Murugan carries a spear, and what it has to do with seeing clearly.",
+    "letter": "Today is Thaipusam, the day Murugan received the Vel, the spear, from his mother Parvati. Across Tamil Nadu, Malaysia and Singapore, devotees walk for days to his temples, many carrying a kavadi on their shoulders.\n\nThe Vel is not an ordinary weapon. Its tip is sharp, its middle is broad and its shaft is long. The old reading is that knowledge should be the same: sharp enough to pierce confusion, broad enough to take in the whole picture, and deep enough to go to the root.\n\nMost of the battles we face are not with other people. **They are with our own confusion: the decision we keep putting off, the thing we will not look at directly.** The Vel is a reminder that the way through is to look.",
+    "practice": "Name the one decision you have been avoiding. This week, gather the one piece of information you need to make it, and set a date to decide.",
+    "calendar": null,
+    "read": null,
+    "product": {
+      "handle": "palani",
+      "title": "Pooja at Palani Murugan Temple",
+      "blurb": "Offered at the hill temple of Palani, the heart of Thaipusam, with the sankalpam in your family's name."
     }
   }
 ]
