@@ -3,8 +3,9 @@
   "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
   "source_failures": [
     "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
-    "Claude in Chrome extension: not connected",
-    "No Search Console / GA4 API credentials in the repo"
+    "Claude in Chrome extension: not connected (tried twice), so its Google sign-in state is unknown",
+    "No Search Console / GA4 API credentials in the repo",
+    "Bing Webmaster Tools: built-in browser pane not signed in, not checked"
   ],
   "consecutive_runs_without_google_data": 22,
   "search": null,
@@ -83,15 +84,21 @@
     }
   },
   "issues": [
-    "Google sign-in missing for 22 runs: no Search Console / GA4 numbers since 22 Oct (62 days)",
+    "No Search Console / GA4 numbers since 22 Oct (62 days): Google sign-in missing",
     "/friday-lamp is live and indexable but not in the sitemap",
     "Blog tag pages: 242 in sitemap (240 on 21 Dec), 45% of the sitemap"
   ],
   "improvements": [
     "6 more URLs in the sitemap (541, up from 535 on 21 Dec); all 541 return 200 to Googlebot"
   ],
-  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again. Smaller: add /friday-lamp to src/app/sitemap.ts static pages.",
+  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again.",
   "actions_today": [
     "No site changes; partial run"
-  ]
+  ],
+  "not_checked": [
+    "Search Console performance, indexing, sitemap status, Core Web Vitals, manual actions, security issues",
+    "GA4 organic sessions and landing pages",
+    "Bing Webmaster Tools"
+  ],
+  "consecutive_runs_note": "Counter carried forward from earlier snapshots; saved files show 21 runs without Google data including this one"
 }
