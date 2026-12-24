@@ -273,11 +273,6 @@ const phoneError = (raw: string, missing = "Phone number is required") => {
   return ""
 }
 
-// Postcode is required where couriers rely on it (our main delivery and billing
-// countries). Countries without a postal system (UAE, Qatar, Hong Kong…) stay optional.
-const POSTCODE_REQUIRED = ["in", "us", "gb", "ca", "au", "nz", "sg", "my", "de", "fr", "nl", "it", "es", "ch", "se", "no", "dk", "jp", "za"]
-const postcodeRequired = (cc: string) => POSTCODE_REQUIRED.includes((cc || "").toLowerCase())
-
 // Postcode wording and keypad by country: digits-only keypad only where postcodes are digits.
 const postcodeLabel = (cc: string) => {
   const c = (cc || "").toLowerCase()
@@ -369,7 +364,7 @@ function AddressForm({
         </FieldWrap>
       </div>
 
-      <FieldWrap label={postcodeLabel(form.countryCode)} required={postcodeRequired(form.countryCode)} error={fieldErrors.postalCode} field="postalCode" style={{ marginBottom: 0 }}>
+      <FieldWrap label={postcodeLabel(form.countryCode)} style={{ marginBottom: 0 }}>
         <input className="ph-input co-input" style={{ width: "100%" }} autoComplete="postal-code" inputMode={numericPostcode(form.countryCode) ? "numeric" : "text"} value={form.postalCode} onChange={f("postalCode")} />
       </FieldWrap>
     </div>
@@ -465,7 +460,7 @@ function BillingForm({
           />
         </FieldWrap>
       </div>
-      <FieldWrap label={postcodeLabel(form.countryCode)} required={postcodeRequired(form.countryCode)} error={fieldErrors.b_postalCode} field="b_postalCode" style={{ marginBottom: 0 }}>
+      <FieldWrap label={postcodeLabel(form.countryCode)} style={{ marginBottom: 0 }}>
         <input className="ph-input co-input" style={{ width: "100%" }} autoComplete="billing postal-code" inputMode={numericPostcode(form.countryCode) ? "numeric" : "text"} value={form.postalCode} onChange={f("postalCode")} />
       </FieldWrap>
     </div>
@@ -900,7 +895,6 @@ export default function OnePageCheckout({
     if (!billing.address1.trim()) errs.b_address1 = "Required"
     const bp = phoneError(billing.phone)
     if (bp) errs.b_phone = bp
-    if (postcodeRequired(billing.countryCode) && !billing.postalCode.trim()) errs.b_postalCode = "Required"
     checkCityState(billing, "b_", errs)
   }
 
@@ -928,7 +922,6 @@ export default function OnePageCheckout({
     if (!isDigitalOnly) {
       const pe = phoneError(form.phone, "Phone number is required for delivery")
       if (pe) errs.phone = pe
-      if (postcodeRequired(form.countryCode) && !form.postalCode.trim()) errs.postalCode = "Required"
     }
     if (isDigitalOnly) {
       // Delivery form isn't rendered for digital-only carts (legacy check kept).
@@ -1034,7 +1027,7 @@ export default function OnePageCheckout({
         alt_delivery_address: "",
         ship_to_india: false,
         india_delivery_address: "",
-        marketing_opt_in: marketingOptIn,
+        marketing_opt_in: consentChecked,
       },
     }
   }
