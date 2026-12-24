@@ -265,6 +265,19 @@ function CountryAutosuggest({
   )
 }
 
+// Phone: 7–15 digits once spaces, dashes, brackets and "+" are stripped.
+const phoneError = (raw: string, missing = "Phone number is required") => {
+  const d = (raw || "").replace(/\D/g, "")
+  if (!d) return missing
+  if (d.length < 7 || d.length > 15) return "Enter a valid phone number"
+  return ""
+}
+
+// Postcode is required where couriers rely on it (our main delivery and billing
+// countries). Countries without a postal system (UAE, Qatar, Hong Kong…) stay optional.
+const POSTCODE_REQUIRED = ["in", "us", "gb", "ca", "au", "nz", "sg", "my", "de", "fr", "nl", "it", "es", "ch", "se", "no", "dk", "jp", "za"]
+const postcodeRequired = (cc: string) => POSTCODE_REQUIRED.includes((cc || "").toLowerCase())
+
 // Postcode wording and keypad by country: digits-only keypad only where postcodes are digits.
 const postcodeLabel = (cc: string) => {
   const c = (cc || "").toLowerCase()
@@ -356,7 +369,7 @@ function AddressForm({
         </FieldWrap>
       </div>
 
-      <FieldWrap label={postcodeLabel(form.countryCode)} style={{ marginBottom: 0 }}>
+      <FieldWrap label={postcodeLabel(form.countryCode)} required={postcodeRequired(form.countryCode)} error={fieldErrors.postalCode} field="postalCode" style={{ marginBottom: 0 }}>
         <input className="ph-input co-input" style={{ width: "100%" }} autoComplete="postal-code" inputMode={numericPostcode(form.countryCode) ? "numeric" : "text"} value={form.postalCode} onChange={f("postalCode")} />
       </FieldWrap>
     </div>
@@ -421,6 +434,9 @@ function BillingForm({
           <input className="ph-input co-input" style={{ width: "100%" }} autoComplete="billing family-name" value={form.lastName} onChange={f("lastName")} required />
         </FieldWrap>
       </div>
+      <FieldWrap label="Phone" required error={fieldErrors.b_phone} field="b_phone" style={{ marginBottom: 10 }}>
+        <input className="ph-input co-input" style={{ width: "100%" }} type="tel" inputMode="tel" autoComplete="billing tel" value={form.phone} onChange={f("phone")} required data-testid="billing-phone-input" />
+      </FieldWrap>
       <FieldWrap label="Country" required style={{ marginBottom: 10 }}>
         <CountryAutosuggest
           countries={countries}
@@ -449,7 +465,7 @@ function BillingForm({
           />
         </FieldWrap>
       </div>
-      <FieldWrap label={postcodeLabel(form.countryCode)} style={{ marginBottom: 0 }}>
+      <FieldWrap label={postcodeLabel(form.countryCode)} required={postcodeRequired(form.countryCode)} error={fieldErrors.b_postalCode} field="b_postalCode" style={{ marginBottom: 0 }}>
         <input className="ph-input co-input" style={{ width: "100%" }} autoComplete="billing postal-code" inputMode={numericPostcode(form.countryCode) ? "numeric" : "text"} value={form.postalCode} onChange={f("postalCode")} />
       </FieldWrap>
     </div>
@@ -645,7 +661,7 @@ export default function OnePageCheckout({
   // Used to decide whether a chosen delivery country is native or out-of-region.
   const regionCountries = (cart.region?.countries || []).map((c: any) => ({
     iso_2: (c.iso_2 || "").toLowerCase(),
-    name: c.name || c.iso_2 || "",
+    name: c.display_name || c.name || c.iso_2 || "",
   }))
   const countries = regionCountries.length > 0
     ? regionCountries
@@ -763,6 +779,26 @@ export default function OnePageCheckout({
     setFieldErrors({})
   }, [])
 
+  // Unticking "Billing address same as delivery address" opens the billing
+  // fields pre-filled with a copy of the delivery address, so the buyer only
+  // edits what differs instead of typing it all again.
+  const setSameAsBilling = (same: boolean) => {
+    if (!same) {
+      setBilling({
+        firstName: form.firstName,
+        lastName: form.lastName,
+        phone: form.phone,
+        address1: form.address1,
+        address2: form.address2,
+        city: form.city,
+        postalCode: form.postalCode,
+        province: form.province,
+        countryCode: form.countryCode,
+      })
+    }
+    patch({ sameAsBilling: same })
+  }
+
   const router = useRouter()
 
   // Delivery country change: set the address country ONLY. We deliberately do
@@ -803,6 +839,7 @@ export default function OnePageCheckout({
   // hatch (structured delivery address → metadata; region-valid billing on the
   // cart; auto-apply the cross-region shipping option).
   const outOfRegion = !isDigitalOnly && !deliveryInRegion
+
 
   // Whenever the delivery region-membership flips, apply the correct shipping
   // option so the summary total is always right: out-of-region → the hidden
@@ -861,6 +898,9 @@ export default function OnePageCheckout({
     if (!billing.firstName.trim()) errs.b_firstName = "Required"
     if (!billing.lastName.trim()) errs.b_lastName = "Required"
     if (!billing.address1.trim()) errs.b_address1 = "Required"
+    const bp = phoneError(billing.phone)
+    if (bp) errs.b_phone = bp
+    if (postcodeRequired(billing.countryCode) && !billing.postalCode.trim()) errs.b_postalCode = "Required"
     checkCityState(billing, "b_", errs)
   }
 
@@ -886,9 +926,9 @@ export default function OnePageCheckout({
     // Phone is mandatory whenever something ships: couriers (especially
     // international ones) need it to deliver. Digital-only carts don't show it.
     if (!isDigitalOnly) {
-      const phoneDigits = form.phone.replace(/\D/g, "")
-      if (!phoneDigits) errs.phone = "Phone number is required for delivery"
-      else if (phoneDigits.length < 7 || phoneDigits.length > 15) errs.phone = "Enter a valid phone number"
+      const pe = phoneError(form.phone, "Phone number is required for delivery")
+      if (pe) errs.phone = pe
+      if (postcodeRequired(form.countryCode) && !form.postalCode.trim()) errs.postalCode = "Required"
     }
     if (isDigitalOnly) {
       // Delivery form isn't rendered for digital-only carts (legacy check kept).
@@ -994,7 +1034,7 @@ export default function OnePageCheckout({
         alt_delivery_address: "",
         ship_to_india: false,
         india_delivery_address: "",
-        marketing_opt_in: consentChecked,
+        marketing_opt_in: marketingOptIn,
       },
     }
   }
@@ -1306,7 +1346,7 @@ export default function OnePageCheckout({
             <SectionLabel>Billing address</SectionLabel>
             <BillingCheckbox
               checked={form.sameAsBilling}
-              onChange={(v) => patch({ sameAsBilling: v })}
+              onChange={setSameAsBilling}
             />
             {!form.sameAsBilling && (
               <BillingForm
