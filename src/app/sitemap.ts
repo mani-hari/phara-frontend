@@ -3,6 +3,7 @@ import { listProducts } from "@lib/data/products"
 import { getBlogTags, getPublishedBlogPosts } from "@lib/data/blog"
 import { getAllBlogAuthors } from "@lib/data/blog-authors"
 import { FAQ_CATEGORIES } from "@lib/data/faq-data"
+import { publishedLetters } from "@lib/data/friday-lamp"
 
 // Regenerated at most hourly so drip-published blog posts appear on their day.
 export const revalidate = 3600
@@ -31,6 +32,8 @@ const STATIC_PATHS: { path: string; priority: number }[] = [
   { path: "/aarti/durga", priority: 0.6 },
   { path: "/aarti/shirdi-sai-baba", priority: 0.6 },
   { path: "/aarti/mahalakshmi", priority: 0.6 },
+  // The Friday Lamp weekly letter archive (individual letters are added below)
+  { path: "/friday-lamp", priority: 0.6 },
   { path: "/terms", priority: 0.3 },
   { path: "/privacy", priority: 0.3 },
   { path: "/refund", priority: 0.3 },
@@ -47,6 +50,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: "weekly",
     priority,
   }))
+
+  // Friday Lamp letters already sent (future letters stay out until their Friday)
+  for (const letter of publishedLetters()) {
+    entries.push({
+      url: `${SITE}/friday-lamp/${letter.date}`,
+      lastModified: new Date(`${letter.date}T00:00:00Z`),
+      changeFrequency: "yearly",
+      priority: 0.5,
+    })
+  }
 
   // Blog: every published post (lastmod = updatedAt), author and tag pages.
   try {
