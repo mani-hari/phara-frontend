@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-25",
+  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
+  "source_failures": [
+    "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
+    "Claude in Chrome extension: appears to be running but is not connected to the account Claude Desktop uses (tried twice)",
+    "No Search Console / GA4 API credentials in the repo per earlier runs (not rechecked)",
+    "Bing Webmaster Tools: built-in browser pane not signed in, not checked"
+  ],
+  "consecutive_runs_without_google_data": 23,
+  "search": null,
+  "indexing": null,
+  "ga4": null,
+  "sitemap": {
+    "url": "https://www.pariharaonline.com/sitemap.xml",
+    "submitted": "2026-10-22",
+    "status": null,
+    "discovered": null,
+    "live_url_count": 547,
+    "live_url_count_prev": 541,
+    "breakdown": {
+      "blog_posts": 238,
+      "blog_author_pages": 4,
+      "blog_tag_pages": 244,
+      "products": 32,
+      "faq": 11,
+      "aarti": 4,
+      "pages": 2,
+      "other": 12
+    },
+    "missing_indexable_pages": [
+      "/friday-lamp",
+      "/friday-lamp/2026-11-20",
+      "/friday-lamp/2026-12-18",
+      "/friday-lamp/2026-12-25"
+    ],
+    "note": "Friday Lamp index and its 3 published letters added to src/app/sitemap.ts on branch v4_july2026 this run; not live until the branch is pushed to main. /order-update still 404 live (local/untracked only)."
+  },
+  "live": {
+    "robots_txt": 200,
+    "robots_allows_ai_agents": true,
+    "robots_agents_listed": [
+      "*",
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Claude-Web",
+      "anthropic-ai",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot-Extended",
+      "Amazonbot",
+      "Bingbot",
+      "CCBot"
+    ],
+    "robots_disallow": [
+      "/api/",
+      "/account",
+      "/admin",
+      "/cart",
+      "/checkout",
+      "/*/account",
+      "/*/admin",
+      "/*/cart",
+      "/*/checkout"
+    ],
+    "indexnow_key_file": 200,
+    "sitemap_status": 200,
+    "ai_agents_home_200": {
+      "GPTBot": 200,
+      "ClaudeBot": 200,
+      "PerplexityBot": 200,
+      "ChatGPT-User": 200,
+      "OAI-SearchBot": 200
+    },
+    "samples_googlebot": "8 of 8 pass (/, /products/maha-ganapathy-homam, /products/ayushya-homam, /blog/guruvayur-temple-guide, /blog/festival-rituals-for-kids, /aarti, /pages/rahu-ketu-pooja-kala-sarpa-dosha-remedy, /calendar): 200 no redirect, no robots meta, canonical clean, title, description, og:image present, 0.26-0.46 s",
+    "full_sitemap_sweep": {
+      "checked": 547,
+      "status_200": 547,
+      "user_agent": "Googlebot",
+      "slowest_s": 2.04,
+      "transient": null
+    },
+    "friday_lamp_googlebot": "/friday-lamp and 3 letters: 200, no robots meta, canonical clean, title, description, og:image present"
+  },
+  "issues": [
+    "No Search Console / GA4 numbers since 22 Oct (64 days): Google sign-in missing",
+    "Friday Lamp pages not in the live sitemap (fix committed on branch, awaiting deploy)",
+    "Blog tag pages: 244 in sitemap (242 on 23 Dec), 45% of the sitemap"
+  ],
+  "improvements": [
+    "6 more URLs in the sitemap (547, up from 541 on 23 Dec); all 547 return 200 to Googlebot"
+  ],
+  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again.",
+  "actions_today": [
+    "src/app/sitemap.ts: added /friday-lamp and every published letter; committed and pushed to v4_july2026 only (not main)"
+  ],
+  "not_checked": [
+    "Search Console performance, indexing, sitemap status, Core Web Vitals, manual actions, security issues",
+    "GA4 organic sessions and landing pages",
+    "Bing Webmaster Tools"
+  ],
+  "consecutive_runs_note": "Counter carried forward from earlier snapshots; saved files show 22 runs without Google data including this one"
+}
