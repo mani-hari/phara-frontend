@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-29",
+  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
+  "source_failures": [
+    "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
+    "Claude in Chrome extension: appears to be running but is not connected to the account Claude Desktop uses (tried twice)",
+    "No Search Console / GA4 API credentials in the repo per earlier runs (not rechecked)",
+    "Bing Webmaster Tools: built-in browser pane not signed in"
+  ],
+  "consecutive_runs_without_google_data": 25,
+  "search": null,
+  "indexing": null,
+  "ga4": null,
+  "sitemap": {
+    "url": "https://www.pariharaonline.com/sitemap.xml",
+    "submitted": "2026-10-22",
+    "status": null,
+    "discovered": null,
+    "live_url_count": 556,
+    "live_url_count_prev": 552,
+    "breakdown": {
+      "blog_posts": 243,
+      "blog_author_pages": 4,
+      "blog_tag_pages": 248,
+      "products": 32,
+      "faq": 11,
+      "aarti": 4,
+      "pages": 2,
+      "other": 12
+    },
+    "missing_indexable_pages": [
+      "/friday-lamp",
+      "/friday-lamp/2026-11-20",
+      "/friday-lamp/2026-12-18",
+      "/friday-lamp/2026-12-25"
+    ],
+    "note": "Friday Lamp sitemap fix (7e1c57d) is on v4_july2026 but still not pushed to main, so not live. /order-update still 404 live (local/untracked only)."
+  },
+  "live": {
+    "robots_txt": 200,
+    "robots_allows_ai_agents": true,
+    "robots_agents_listed": [
+      "*",
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Claude-Web",
+      "anthropic-ai",
+      "PerplexityBot",
+      "Perplexity-User",
+      "Google-Extended",
+      "Applebot-Extended",
+      "Amazonbot",
+      "Bingbot",
+      "CCBot"
+    ],
+    "robots_disallow": [
+      "/api/",
+      "/account",
+      "/admin",
+      "/cart",
+      "/checkout",
+      "/*/account",
+      "/*/admin",
+      "/*/cart",
+      "/*/checkout"
+    ],
+    "indexnow_key_file": 200,
+    "sitemap_status": 200,
+    "ai_agents_home_200": {
+      "GPTBot": 200,
+      "ClaudeBot": 200,
+      "PerplexityBot": 200,
+      "ChatGPT-User": 200,
+      "OAI-SearchBot": 200
+    },
+    "samples_googlebot": "8 of 8 pass (/, /products/maha-ganapathy-homam, /products/sudarsana-homam, /blog/turmeric-in-hindu-ritual, /blog/eating-on-a-banana-leaf, /aarti, /pages/poojas-for-pregnancy-and-safe-childbirth, /calendar): 200 no redirect, no robots meta, canonical clean, title, description, og:image present, 0.19-0.84 s",
+    "full_sitemap_sweep": {
+      "checked": 556,
+      "status_200": 556,
+      "user_agent": "Googlebot",
+      "slowest_s": 1.2,
+      "transient": null
+    },
+    "friday_lamp_googlebot": "/friday-lamp and 3 letters: 200, no robots meta, canonical clean, title, description, og:image present",
+    "full_sitemap_metadata": {
+      "checked": 556,
+      "missing_title": 0,
+      "duplicate_titles": 0,
+      "missing_description": 0,
+      "duplicate_descriptions": 0,
+      "noindex": 0,
+      "canonical_mismatch": 0,
+      "missing_og_image": 0,
+      "descriptions_cut_off_with_ellipsis": [
+        "https://www.pariharaonline.com/products/mrityunjaya-homam",
+        "https://www.pariharaonline.com/products/saraswati-homam",
+        "https://www.pariharaonline.com/products/maha-ganapathy-homam",
+        "https://www.pariharaonline.com/products/ayushya-homam",
+        "https://www.pariharaonline.com/products/dhanwantari-homam",
+        "https://www.pariharaonline.com/products/astrology-health",
+        "https://www.pariharaonline.com/products/career-astrology",
+        "https://www.pariharaonline.com/products/brahmavidyaganapati",
+        "https://www.pariharaonline.com/products/shakti-samriddhi-pooja-for-feminine-prosperity-family-well-being",
+        "https://www.pariharaonline.com/products/ganesha-hanuman-shakti-kavach-the-shield-of-protection-and-victory"
+      ]
+    },
+    "ghost_redirects": "50 of 50 entries in src/middleware.ts redirect and end on a 200 page"
+  },
+  "issues": [
+    "No Search Console / GA4 numbers since 22 Oct (68 days): Google sign-in missing",
+    "Friday Lamp pages not in the live sitemap (fix on branch since 25 Dec, awaiting push to main)",
+    "Blog tag pages: 248 in sitemap (246 on 27 Dec), 45% of the sitemap",
+    "10 pages have a description that is cut off with an ellipsis (not changed; see full_sitemap_metadata)"
+  ],
+  "improvements": [
+    "4 more URLs in the sitemap (556, up from 552 on 27 Dec): 2 blog posts, 2 tag pages; all 556 return 200 to Googlebot",
+    "All 556 pages: no missing or duplicate titles/descriptions, noindex, canonical mismatch or missing og:image"
+  ],
+  "proposal": "Sign Google (the analytics account) into the Claude desktop browser pane once, so these reports carry real Search Console and GA4 numbers again.",
+  "actions_today": [
+    "No site changes needed or made"
+  ],
+  "not_checked": [
+    "Search Console performance, indexing, sitemap status, Core Web Vitals, manual actions, security issues",
+    "GA4 organic sessions and landing pages",
+    "Bing Webmaster Tools"
+  ],
+  "consecutive_runs_note": "Counter carried forward from earlier snapshots; saved files show 24 runs without Google data including this one"
+}
