@@ -1,6 +1,6 @@
 {
   "date": "2026-12-29",
-  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 NOT read this run (see source_failures)",
+  "source": "Scheduled 2-day run. Live curl checks by Claude; Search Console and GA4 screens NOT read (see source_failures); monthly totals taken from Google Search Console's own emails in Gmail (sc-noreply@google.com)",
   "source_failures": [
     "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
     "Claude in Chrome extension: appears to be running but is not connected to the account Claude Desktop uses (tried twice)",
@@ -111,12 +111,13 @@
     "ghost_redirects": "50 of 50 entries in src/middleware.ts redirect and end on a 200 page"
   },
   "issues": [
-    "No Search Console / GA4 numbers since 22 Oct (68 days): Google sign-in missing",
+    "No daily/weekly Search Console or GA4 numbers since 22 Oct (68 days): Google sign-in missing. Monthly totals to November available from Google's emails",
     "Friday Lamp pages not in the live sitemap (fix on branch since 25 Dec, awaiting push to main)",
     "Blog tag pages: 248 in sitemap (246 on 27 Dec), 45% of the sitemap",
     "10 pages have a description that is cut off with an ellipsis (not changed; see full_sitemap_metadata)"
   ],
   "improvements": [
+    "November Google clicks 5.26K vs 1.24K in October (Google's email); about 43% came from the Skanda Sashti guide, a festival page",
     "4 more URLs in the sitemap (556, up from 552 on 27 Dec): 2 blog posts, 2 tag pages; all 556 return 200 to Googlebot",
     "All 556 pages: no missing or duplicate titles/descriptions, noindex, canonical mismatch or missing og:image"
   ],
@@ -129,5 +130,66 @@
     "GA4 organic sessions and landing pages",
     "Bing Webmaster Tools"
   ],
-  "consecutive_runs_note": "Counter carried forward from earlier snapshots; saved files show 24 runs without Google data including this one"
+  "consecutive_runs_note": "Counter carried forward from earlier snapshots; saved files show 24 runs without Google data including this one",
+  "search_monthly_from_google_emails": {
+    "note": "Rounded figures as Google emails them. CTR is calculated here from the rounded figures. Not comparable cell-for-cell with 7-day numbers. Earlier runs did not use these emails.",
+    "2026-09": {
+      "clicks": 1210,
+      "impressions": 15800,
+      "ctr_calc": 7.7
+    },
+    "2026-10": {
+      "clicks": 1240,
+      "impressions": 50000,
+      "ctr_calc": 2.5,
+      "top_pages": {
+        "/products/garbharakshambika-ghee": 371,
+        "/products/garbharakshambika-oil": 287,
+        "/": 111
+      },
+      "countries": {
+        "India": 1020,
+        "United States": 99,
+        "United Kingdom": 17
+      }
+    },
+    "2026-11": {
+      "clicks": 5260,
+      "impressions": 420000,
+      "ctr_calc": 1.3,
+      "top_pages": {
+        "/blog/skanda-sashti-fasting-guide": 2250,
+        "/products/garbharakshambika-ghee": 357,
+        "/products/garbharakshambika-oil": 315
+      },
+      "growing_pages": {
+        "/blog/skanda-sashti-fasting-guide": 2170,
+        "/blog/soorasamharam-story-meaning": 139,
+        "/products/rahu-ketu-dosha-parihara-pooja-sarpa-dosha-parihara-pooja-at-sri-kalahasti-temple": 106
+      },
+      "growing_queries": {
+        "garbarakshambigai temple oil prasadam online booking": 29,
+        "sashti viratham": 22,
+        "garbarakshambigai temple ghee online booking": 19
+      },
+      "countries": {
+        "India": 3780,
+        "United States": 401,
+        "Malaysia": 197
+      },
+      "devices": {
+        "mobile": 4360,
+        "desktop": 856,
+        "tablet": 41
+      }
+    },
+    "milestones": [
+      "3K clicks in 28 days (12 Nov)",
+      "5K clicks in 28 days (29 Nov)"
+    ],
+    "index_alerts": [
+      "7 Oct: Indexed, though blocked by robots.txt",
+      "9 Nov: sitemap pages Not found (404) and Page with redirect; URLs not named in the email. All 556 sitemap URLs return 200 without redirect on 29 Dec"
+    ]
+  }
 }
