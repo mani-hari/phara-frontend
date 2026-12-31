@@ -5,7 +5,7 @@
     "Built-in browser pane: Search Console and GA4 both redirected to accounts.google.com sign-in (not signed in to Google)",
     "Claude in Chrome: no connected browsers",
     "Vercel Web Analytics tried as a stand-in: not enabled on the phara-frontend project",
-    "Bing Webmaster Tools: not attempted this run"
+    "Bing Webmaster Tools: built-in browser pane not signed in"
   ],
   "consecutive_runs_without_google_data": 26,
   "search": null,
