@@ -204,8 +204,14 @@ const parsePostFile = async (fileName: string): Promise<BlogPost> => {
 const sortByDateDesc = (a: BlogPost, b: BlogPost) =>
   b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title)
 
-/** Every post on disk, drafts included (cached per request). */
-const readAllPosts = cache(async (): Promise<BlogPost[]> => {
+// Posts are files baked into the deployment, so in production they are read
+// once per server instance and reused. Reads run in small batches: opening all
+// ~430 files at once hit the function's open-file limit (EMFILE) under load
+// and silently dropped posts from lists, related posts and the sitemap.
+const READ_BATCH = 24
+let allPostsOnce: Promise<BlogPost[]> | null = null
+
+async function loadAllPostsFromDisk(): Promise<BlogPost[]> {
   let files: string[] = []
   try {
     files = await fs.readdir(BLOG_CONTENT_DIR)
@@ -213,14 +219,35 @@ const readAllPosts = cache(async (): Promise<BlogPost[]> => {
     return []
   }
   const mdFiles = files.filter((file) => file.endsWith(".md"))
-  // One malformed file must not take the whole blog down: skip it and log.
-  const settled = await Promise.allSettled(mdFiles.map((file) => parsePostFile(file)))
   const posts: BlogPost[] = []
-  settled.forEach((result, i) => {
-    if (result.status === "fulfilled") posts.push(result.value)
-    else console.error(`[blog] skipping ${mdFiles[i]}:`, result.reason)
-  })
+  let failed = false
+  for (let i = 0; i < mdFiles.length; i += READ_BATCH) {
+    const batch = mdFiles.slice(i, i + READ_BATCH)
+    // One malformed file must not take the whole blog down: skip it and log.
+    const settled = await Promise.allSettled(batch.map((file) => parsePostFile(file)))
+    settled.forEach((result, j) => {
+      if (result.status === "fulfilled") posts.push(result.value)
+      else {
+        failed = true
+        console.error(`[blog] skipping ${batch[j]}:`, result.reason)
+      }
+    })
+  }
+  // Don't keep a partial list for the life of the instance.
+  if (failed) allPostsOnce = null
   return posts.sort(sortByDateDesc)
+}
+
+/** Every post on disk, drafts included. */
+const readAllPosts = cache(async (): Promise<BlogPost[]> => {
+  if (process.env.NODE_ENV !== "production") return loadAllPostsFromDisk()
+  if (!allPostsOnce) {
+    allPostsOnce = loadAllPostsFromDisk().catch((err) => {
+      allPostsOnce = null
+      throw err
+    })
+  }
+  return allPostsOnce
 })
 
 /**
