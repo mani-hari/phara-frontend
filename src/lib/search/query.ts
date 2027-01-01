@@ -3,6 +3,7 @@
  * trigram keyword matching, merged with reciprocal rank fusion (RRF).
  * Falls back to keyword-only when embeddings are unavailable. Never throws.
  */
+import { unstable_cache } from "next/cache"
 import { ensureSearchSchema, getSearchSql } from "./db"
 import { embedQuery, embeddingsEnabled } from "./embeddings"
 
@@ -120,6 +121,20 @@ function fuse(lists: Row[][], limit: number): SearchResult[] {
     }))
 }
 
+// Results are cached per (normalised query, limit) for a day. The index is
+// rebuilt once a day by /api/search/reindex, which clears this tag. Without
+// the cache every search (and every crawler hit) woke the Neon database.
+export const SEARCH_CACHE_TAG = "product-search"
+const SEARCH_CACHE_SECONDS = 60 * 60 * 24
+
+class SearchUnavailable extends Error {}
+
+const cachedSearch = unstable_cache(
+  (query: string, limit: number) => runSearch(query, limit),
+  ["product-search-v1"],
+  { revalidate: SEARCH_CACHE_SECONDS, tags: [SEARCH_CACHE_TAG] }
+)
+
 export async function searchProducts(
   rawQuery: string,
   { limit = 12 }: { limit?: number } = {}
@@ -131,16 +146,25 @@ export async function searchProducts(
   if (!query || tokens.length === 0 || !getSearchSql()) return empty
 
   try {
+    return await cachedSearch(query, safeLimit)
+  } catch (err) {
+    // Thrown (not returned) so a database outage is never cached.
+    if (!(err instanceof SearchUnavailable)) console.error("[search] failed:", err)
+    return empty
+  }
+}
+
+async function runSearch(query: string, safeLimit: number): Promise<SearchResponse> {
+  const tokens = query.match(/[\p{L}\p{N}]+/gu) ?? []
+
+  try {
     await ensureSearchSchema()
   } catch (err) {
     console.error("[search] schema bootstrap failed:", err)
-    return empty
+    throw new SearchUnavailable("schema")
   }
 
-  const keywordP = keywordSearch(query, tokens).catch((err) => {
-    console.error("[search] keyword query failed:", err)
-    return [] as Row[]
-  })
+  const keywordP = keywordSearch(query, tokens)
 
   let vectorP: Promise<Row[] | null> = Promise.resolve(null)
   if (!embeddingsEnabled()) {
@@ -154,7 +178,14 @@ export async function searchProducts(
       })
   }
 
-  const [kw, vec] = await Promise.all([keywordP, vectorP])
+  let kw: Row[]
+  let vec: Row[] | null
+  try {
+    ;[kw, vec] = await Promise.all([keywordP, vectorP])
+  } catch (err) {
+    console.error("[search] keyword query failed:", err)
+    throw new SearchUnavailable("keyword")
+  }
   return {
     query,
     results: fuse(vec ? [kw, vec] : [kw], safeLimit),

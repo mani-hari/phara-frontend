@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+import { revalidateTag } from "next/cache"
 import { reindexProducts } from "@lib/search/indexer"
+import { SEARCH_CACHE_TAG } from "@lib/search/query"
 
 export const dynamic = "force-dynamic"
 // Typical run is <20s; raise if the Vercel plan allows and the catalog grows.
@@ -23,6 +25,7 @@ async function handle(req: NextRequest) {
   }
   try {
     const result = await reindexProducts()
+    revalidateTag(SEARCH_CACHE_TAG)
     return NextResponse.json({ ok: true, ...result })
   } catch (err) {
     console.error("[search] reindex failed:", err)

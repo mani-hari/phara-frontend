@@ -12,7 +12,7 @@ import AskPariharaBanner from "@modules/search/components/ask-parihara-banner"
 
 export const metadata: Metadata = {
   title: "Search",
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 }
 
 export const dynamic = "force-dynamic"
@@ -171,6 +171,8 @@ function EmptyState({
           <Link
             key={s}
             href={localizeHref(countryCode, `/search?q=${encodeURIComponent(s)}`)}
+            rel="nofollow"
+            prefetch={false}
             className="ph-chip"
             style={{ textDecoration: "none" }}
           >

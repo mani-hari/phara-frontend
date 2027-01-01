@@ -144,6 +144,8 @@ export default async function RelevantProducts({
               countryCode,
               `/search?q=${encodeURIComponent(products.query)}`
             )}
+            rel="nofollow"
+            prefetch={false}
             className="ph-body-sm"
             style={{ color: "var(--sindoor)", fontWeight: 500 }}
           >

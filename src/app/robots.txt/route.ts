@@ -30,10 +30,14 @@ const DISALLOW = [
   "/account",
   "/checkout",
   "/cart",
+  "/search",
   "/*/admin",
   "/*/account",
   "/*/checkout",
   "/*/cart",
+  // Search results are live DB lookups with no SEO value; crawling every
+  // ?q= link across every country prefix kept the Neon database awake 24/7.
+  "/*/search",
 ]
 
 // Content Signals (https://contentsignals.org): declared once per
